@@ -43,19 +43,26 @@
     display: flex;
   }
   
+  /* intro column 35%, projects 65% */
   .left-column {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 7;
     position: sticky;
     padding: 36px 40px;
   }
   
   .right-column {
-    flex: 1;
+    flex: 13;
     height: 100vh;
     overflow-y: auto;
     padding: 36px 40px;
+  }
+
+  /* keep description lines a comfortable length on very wide screens */
+  .right-column > h2,
+  .right-column > .projects {
+    max-width: 960px;
   }
   
   .text-black, h1, h3, .text-gray, h2, .text-link {
@@ -104,12 +111,13 @@
     margin-bottom: 72px;
   }
   
+  /* narrow name/subtitle column so descriptions get the extra width */
   .project-left {
-    flex: 40%;
+    flex: 0 0 26%;
   }
   
   .project-right {
-    flex: 60%;
+    flex: 1;
   }
 
   .project p {
