@@ -43,26 +43,29 @@
     display: flex;
   }
   
-  /* intro column 35%, projects 65% */
+  /* intro column 1/3, projects 2/3 */
   .left-column {
     display: flex;
     flex-direction: column;
-    flex: 7;
+    flex: 0 0 33.333%; /* exactly 1/3, padding included */
+    min-width: 0;
     position: sticky;
     padding: 36px 40px;
   }
   
   .right-column {
-    flex: 13;
+    flex: 1; /* the remaining 2/3 */
+    min-width: 0;
     height: 100vh;
     overflow-y: auto;
     padding: 36px 40px;
   }
 
-  /* keep description lines a comfortable length on very wide screens */
+  /* fill the 2/3 column, but stop growing on very large monitors
+     so description lines don't get too long to read */
   .right-column > h2,
   .right-column > .projects {
-    max-width: 960px;
+    max-width: 1200px;
   }
   
   .text-black, h1, h3, .text-gray, h2, .text-link {
@@ -93,7 +96,8 @@
   
   .links-desktop {
     display: flex;
-    gap: 0 40px;
+    flex-wrap: wrap; /* wrap instead of forcing the 1/3 column wider */
+    gap: 12px 40px;
     margin-top: auto;
   }
   
@@ -174,6 +178,7 @@
     }
   
     .left-column {
+      flex: none;
       position: static;
       min-height: 100vh;
       display: flex;
