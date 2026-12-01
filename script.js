@@ -1,9 +1,9 @@
-import * as PIXI from "https://cdn.skypack.dev/pixi.js@5.x";
-import { KawaseBlurFilter } from "https://cdn.skypack.dev/@pixi/filter-kawase-blur@3.2.0";
-import SimplexNoise from "https://cdn.skypack.dev/simplex-noise@3.0.0";
-import hsl from "https://cdn.skypack.dev/hsl-to-hex";
-import debounce from "https://cdn.skypack.dev/debounce";
-import { hcl, rgb } from "https://cdn.skypack.dev/d3-color";
+import SimplexNoise from "https://cdn.jsdelivr.net/npm/simplex-noise@3.0.0/+esm";
+import debounce from "https://cdn.jsdelivr.net/npm/debounce@1.2.1/+esm";
+
+// PIXI and the blur filter are loaded as global scripts in index.html
+const PIXI = window.PIXI;
+const { KawaseBlurFilter } = PIXI.filters;
 
 // return a random number within a range
 function random(min, max) {
@@ -168,7 +168,6 @@ for (let i = 0; i < 10; i++) {
 
 // Animate!
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    console.log("1")
   app.ticker.add(() => {
     orbs.forEach((orb) => {
       orb.update();
@@ -176,9 +175,37 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     });
   });
 } else {
-    console.log("2")
   orbs.forEach((orb) => {
     orb.update();
     orb.render();
   });
 }
+
+/* PROJECT HOVER POPUP: disabled for now, revisit later
+
+// Project image follows the cursor on hover
+document.querySelectorAll(".project").forEach((project) => {
+  const img = project.querySelector(".project-img");
+  if (!img) return;
+  project.addEventListener("mouseover", () => {
+    img.style.display = "block";
+  });
+  project.addEventListener("mouseout", () => {
+    img.style.display = "none";
+  });
+  project.addEventListener("mousemove", (e) => {
+    // Flip to the other side of the cursor if the image would go off-screen,
+    // then clamp so it always stays fully inside the window
+    const { width, height } = img.getBoundingClientRect();
+    let left = e.clientX;
+    let top = e.clientY;
+    if (left + width > window.innerWidth) left = e.clientX - width;
+    if (top + height > window.innerHeight) top = e.clientY - height;
+    left = Math.max(0, Math.min(left, window.innerWidth - width));
+    top = Math.max(0, Math.min(top, window.innerHeight - height));
+    img.style.left = left + "px";
+    img.style.top = top + "px";
+  });
+});
+
+END PROJECT HOVER POPUP */

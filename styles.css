@@ -6,12 +6,23 @@
 
   a[target=_blank] {
     text-decoration: none;
-    color: #222
+    color: #222;
+    white-space: nowrap; /* keep the arrow on the same line as the link text */
   }
 
+  /* Square-cut arrow, drawn as a mask so it takes the link color (incl. hover).
+     Stroke matches Inter's letter thickness
+     (arrow = 0.6em, bottom sits on the text baseline) */
   a[target=_blank]:after {
-    content: "\2197";
-    margin-left: 3px
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-left: 0.2em;
+    vertical-align: baseline;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='13' stroke-linejoin='miter'%3E%3Cpath d='M30 6.5H93.5V70'/%3E%3Cpath d='M93.5 6.5L6 94'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='13' stroke-linejoin='miter'%3E%3Cpath d='M30 6.5H93.5V70'/%3E%3Cpath d='M93.5 6.5L6 94'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   a[target=_blank]:hover {
@@ -25,7 +36,7 @@
   body {
     font-family: 'Inter', sans-serif;
     background-color: #F5F5E9;
-    font-weight: 300;
+    font-weight: 400;
   }
   
   .container {
@@ -58,7 +69,7 @@
     font-family: 'Inter', sans-serif;
     font-size: 1em;
     line-height: 125%;
-    color: #999999;
+    color: #6b6b6b;
   }
   
   .text-display {
@@ -70,7 +81,7 @@
   }
   
   .text-gray, h2 {
-    color: #999999;
+    color: #6b6b6b;
   }
   
   .links-desktop {
@@ -99,6 +110,15 @@
   
   .project-right {
     flex: 60%;
+  }
+
+  .project p {
+    font-weight: 325;
+  }
+
+  /* "More" links use the same type as the Linkedin/Github/... links */
+  .project p a {
+    font-weight: 400;
   }
   
   .orb-canvas {
@@ -176,3 +196,42 @@
       gap: 0 40px;
     }
   }
+
+  /* PROJECT HOVER POPUP: disabled for now, revisit later
+
+  .project {
+    position: relative;
+  }
+  
+  .project .project-img {
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    width: 30%;
+    height: auto;
+  }
+  
+  .project .show-image .project-img {
+    display: block;
+  }
+
+   Image with three phones: the phones are drawn smaller (372px vs 520px),
+     so show it 1.4x wider to match the two-phone mockups 
+  .project .project-img.project-img-3up {
+    width: calc(30% * 520 / 372);
+  }
+
+
+   Laptop mockups (Mastermind, Imagify), shown a bit larger than the phones 
+  .project .project-img.project-img-laptop {
+    width: calc(30% * 1.2);
+  }
+
+   Imagify's laptop is drawn smaller in its file (958px vs 1195px wide,
+     because a phone sits next to it), so scale it up to match Mastermind 
+  .project .project-img.project-img-laptop-small {
+    width: calc(30% * 1.2 * 1195 / 958);
+  }
+
+  END PROJECT HOVER POPUP */
