@@ -5,6 +5,11 @@
   --text: #222;
   --muted: #6b6b6b;
   --accent: #ff0054;   /* the pink of the numbers on the blog covers */
+  /* size of the big text: the tagline and a post title */
+  /* grows with the window so the tagline always fits its 1/3 column */
+  --display-size: clamp(1.625rem, 2.55vw, 2.75rem);
+  /* typeface of the big text: the tagline, company names, post titles */
+  --display-font: 'Inter Tight', sans-serif;
   --rule: rgba(0, 0, 0, 0.15);
   --code-bg: rgba(0, 0, 0, 0.05);
 }
@@ -98,6 +103,9 @@
     height: 100vh;
     overflow-y: auto;
     padding: 36px 40px;
+    /* on wide screens move the content a bit right, so the space is
+       shared between the middle and the right edge */
+    padding-left: max(40px, 10vw - 60px);
   }
 
   /* fill the 2/3 column, but stop growing on very large monitors
@@ -122,13 +130,19 @@
   }
   
   .text-display {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.5em;
+    font-family: var(--display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-size: var(--display-size);
     line-height: 120%;
-    margin-top: 192px;
+    margin-top: calc(196px - 0.236em);
     color: var(--text);
   }
   
+  .nowrap {
+    white-space: nowrap;
+  }
+
   .text-gray, h2 {
     color: var(--muted);
   }
@@ -144,23 +158,52 @@
     display: none;
   }
   
+  /* The first line on the right sits on the same baseline as the first
+     line of the tagline. The tagline's baseline is 196px + 0.7277 of its
+     size below the top bar; --first-baseline is how far below its own top
+     the first line on the right has its baseline (16px for 16px Inter). */
+  .projects, .posts {
+    --first-baseline: 16px;
+    margin-top: calc(196px + 0.7277 * var(--display-size) - var(--first-baseline));
+  }
+
+  /* projects grouped by company: the company name above its projects */
+  .company {
+    max-width: 72ch; /* comfortable line length for the descriptions */
+    margin-bottom: 96px;
+  }
+
+  /* company names use the tagline's type and size, so the first one
+     needs its own baseline for the alignment above */
   .projects {
-    margin-top: 192px;
+    --first-baseline: calc(0.9636 * var(--display-size));
   }
-  
+
+  .company-name {
+    font-family: var(--display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-size: var(--display-size);
+    line-height: 120%;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
   .project {
-    display: flex;
-    column-gap: 40px;
-    margin-bottom: 72px;
+    margin-bottom: 40px;
   }
-  
-  /* narrow name/subtitle column so descriptions get the extra width */
-  .project-left {
-    flex: 0 0 26%;
+
+  .project:last-child {
+    margin-bottom: 0;
   }
-  
-  .project-right {
-    flex: 1;
+
+  .project h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 125%;
+    color: var(--text);
+    margin-bottom: 6px;
   }
 
   .project p {
@@ -181,29 +224,11 @@
     z-index: -1;
   }
   
-  @media (min-width: 1440px) {
-      .text-display {
-        font-size: 2.75em;
-    }
-  }
-  
   @media (max-width: 1200px) {
-    .project {
-      flex-direction: column;
+    .company {
+      margin-bottom: 72px;
     }
-  
-    .project-left {
-      flex: 100%;
-      margin-bottom: 12px;
-    }
-  
-    .project-right {
-      flex: 100%;
-    }
-    
-     .text-display {
-      font-size: 2.25em;
-    }
+
   }
   
   @media (max-width: 768px) {
@@ -233,9 +258,10 @@
       margin-top: 32px;
     }
     
+    :root { --display-size: 2rem; }
+
     .text-display {
       margin-top: auto;
-      font-size: 2em;
     }
   
     .links-desktop {
@@ -376,46 +402,37 @@
 
   /* ---------- Blog list ---------- */
 
+  /* the top of the first photo lines up with the top of the tagline's
+     capital letters (the tagline's margin puts those 196px down too) */
   .posts {
-    margin-top: 192px;
-    max-width: 1200px;
+    margin-top: 196px;
   }
 
+  /* photo, then date, title and subtitle */
   .post-row {
-    display: flex;
-    column-gap: 40px;
-    margin-bottom: 56px;
+    display: block;
+    max-width: 72ch;
+    margin-bottom: 72px;
     text-decoration: none;
   }
 
-  .post-row-left {
-    flex: 0 0 26%;
-  }
-
-  .post-row-right {
-    flex: 1;
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-  }
-
   .post-thumb {
-    flex: 0 0 160px;
-    width: 160px;
-    aspect-ratio: 16 / 9.4;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 5; /* a wide crop as a preview; the article shows the full photo */
     object-fit: cover;
   }
 
-  .post-row-text {
-    flex: 1;
-    min-width: 0;
+  .post-row .post-date {
+    margin: 16px 0 8px;
+    font-size: 0.875em;
   }
 
-  .post-row-right h3 {
+  .post-row h3 {
     margin-bottom: 4px;
   }
 
-  .post-row-right p {
+  .post-row p {
     font-weight: 325;
   }
 
@@ -426,11 +443,19 @@
   /* ---------- Single post ---------- */
 
   .post {
+    position: relative;
+    display: flow-root; /* keep the title's margin inside, so the back link stays at the top */
     max-width: 720px;
     margin-top: 0;
   }
 
+  /* out of the flow, so it doesn't push the title down: the title
+     starts at the same height as the tagline on the left */
   .back-link {
+    position: absolute;
+    /* just above the title, which starts where the tagline starts */
+    top: calc(196px - 0.236 * var(--display-size) - 40px);
+    left: 0;
     color: var(--muted);
     text-decoration: none;
   }
@@ -440,15 +465,18 @@
   }
 
   .post-header {
-    margin-top: 156px;
     margin-bottom: 40px;
   }
 
+  /* same size and top margin as the tagline (.text-display), so the
+     first lines of both sit on the same line */
   .post .post-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.5em;
+    margin-top: calc(196px - 0.236em);
+    font-family: var(--display-font);
+    font-size: var(--display-size);
     line-height: 120%;
-    font-weight: 400;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
 
@@ -577,27 +605,6 @@
     font-size: inherit;
   }
 
-  @media (max-width: 1200px) {
-    .post-row {
-      flex-direction: column;
-    }
-
-    .post-row-left {
-      margin-bottom: 8px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .post-thumb {
-      flex-basis: 104px;
-      width: 104px;
-    }
-
-    .post-row-right {
-      gap: 16px;
-    }
-  }
-
   @media (max-width: 768px) {
     /* on a blog page the intro doesn't need a full screen on phones */
     .blog-page .left-column {
@@ -621,7 +628,15 @@
       margin-top: 32px;
     }
 
+    .back-link {
+      top: 0;
+    }
+
     .post .post-title {
-      font-size: 2em;
+      margin-top: 0;
     }
   }
+
+
+
+

@@ -16,7 +16,7 @@
       radius: function (w, h) { return Math.max(w, h) * 0.6; },
       follow: function (x, y) { return [x, y]; },
       rest: function (w, h) { return [w * 0.2, h * 0.8]; } },
-    { color: [31, 111, 74, 0.30], ease: 0.04,              // green
+    { color: [44, 96, 76, 0.22], ease: 0.04,              // muted green
       radius: function (w, h) { return Math.max(w, h) * 0.65; },
       follow: function (x, y, w, h) { return [w - x * 0.6, h - y * 0.6]; },
       rest: function (w, h) { return [w * 0.85, h * 0.15]; } },

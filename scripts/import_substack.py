@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 
 FEED = "https://mromaniuk.substack.com/feed"
 SUBSTACK = "https://mromaniuk.substack.com"
-TAGLINE = ("I'm a software engineer with a multi-disciplinary background across "
+TAGLINE = ("I'm a software engineer with a <span class='nowrap'>multi-disciplinary</span> background across "
            "engineering, design, and&nbsp;product")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "Mozilla/5.0 (static-site importer)"}
@@ -189,9 +189,9 @@ HEAD = """<!DOCTYPE html>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..400&display=swap">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Playfair+Display&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="{up}styles.css?v=17">
+  <link rel="stylesheet" href="{up}styles.css?v=42">
   <link rel="icon" type="image/png" href="{up}favicon.ico">
   <script src="{up}theme.js?v=1"></script>
   <title>{title}</title>
@@ -234,7 +234,7 @@ PAGE = HEAD + """
       {links}
     </div>
   </div>
-  <script src="{up}background.js?v=16" defer></script>
+  <script src="{up}background.js?v=17" defer></script>
 </body>
 
 </html>
@@ -294,16 +294,10 @@ def main():
     rows = []
     for p in posts:
         rows.append("""        <a class="post-row" href="{slug}/">
-          <div class="post-row-left">
-            <p class="text-gray">{date}</p>
-          </div>
-          <div class="post-row-right">
-            {img}<div class="post-row-text">
-              <h3>{title}</h3>
-              <p>{subtitle}</p>
-            </div>
-          </div>
-        </a>""".format(img='<img class="post-thumb" src="%s" alt="" loading="lazy">' % p["cover"] if p["cover"] else "",
+          {img}<p class="post-date text-gray">{date}</p>
+          <h3>{title}</h3>
+          <p>{subtitle}</p>
+        </a>""".format(img='<img class="post-thumb" src="%s" alt="" loading="lazy">\n          ' % p["cover"] if p["cover"] else "",
                        slug=p["slug"], date=p["date"].strftime("%b %Y"),
                        title=html.escape(p["title"]), subtitle=html.escape(p["subtitle"])))
     content = """      <div class="posts">
