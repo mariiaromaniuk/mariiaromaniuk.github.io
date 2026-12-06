@@ -29,6 +29,8 @@ UA = {"User-Agent": "Mozilla/5.0 (static-site importer)"}
 
 # Substack slugs that don't match the post title get a nicer local URL
 SLUG_OVERRIDES = {"coming-soon": "attention-is-all-you-need"}
+# titles that differ on the website from the ones on Substack (keyed by local slug)
+TITLE_OVERRIDES = {"your-agent-read-tomorrows-news": "How To Make Your Agent Time Travel"}
 
 KEEP = {"p", "h2", "h3", "h4", "em", "strong", "a", "ul", "ol", "li",
         "blockquote", "pre", "code", "hr", "figure", "figcaption", "img",
@@ -260,7 +262,7 @@ def main():
         # the post's first image doubles as its cover on the blog list
         first = re.search(r'<img src="\.\./\.\./([^"]+)"', body)
         cover = "../" + first.group(1) if first else None
-        posts.append(dict(cover=cover, slug=slug, title=it.findtext("title"), subtitle=it.findtext("description") or "",
+        posts.append(dict(cover=cover, slug=slug, title=TITLE_OVERRIDES.get(slug, it.findtext("title")), subtitle=it.findtext("description") or "",
                           date=date, link=link, body=body))
 
     posts.sort(key=lambda p: p["date"], reverse=True)
