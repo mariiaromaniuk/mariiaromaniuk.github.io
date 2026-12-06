@@ -30,15 +30,15 @@
   // together (one at the cursor, one drifting to the opposite side, one
   // along the bottom), a little smaller so the cream still shows through
   var LIGHT_LIGHTS = [
-    { color: [200, 233, 240, 0.9], ease: 0.06,             // light blue
+    { color: [189, 229, 240, 0.92], ease: 0.06,             // light blue
       radius: function (w, h) { return Math.max(w, h) * 0.5; },
       follow: function (x, y) { return [x, y]; },
       rest: function (w, h) { return [w * 0.12, h * 0.85]; } },
-    { color: [228, 221, 255, 0.9], ease: 0.045,            // lavender
+    { color: [221, 211, 255, 0.92], ease: 0.045,            // lavender
       radius: function (w, h) { return Math.max(w, h) * 0.5; },
       follow: function (x, y, w, h) { return [w - x * 0.6, h - y * 0.6]; },
       rest: function (w, h) { return [w * 0.45, h * 1.0]; } },
-    { color: [214, 225, 250, 0.85], ease: 0.035,           // periwinkle
+    { color: [204, 218, 251, 0.88], ease: 0.035,          // periwinkle
       radius: function (w, h) { return Math.max(w, h) * 0.45; },
       follow: function (x, y, w, h) { return [w * 0.5 + (x - w / 2) * 0.4, h * 0.9]; },
       rest: function (w, h) { return [w * 0.02, h * 0.5]; } }
@@ -102,12 +102,12 @@
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
+    // size comes from the CSS (full screen, including the space under
+    // the phone browser's bars)
+    w = canvas.clientWidth || window.innerWidth;
+    h = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!running) place();
     draw();
