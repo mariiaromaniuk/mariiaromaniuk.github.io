@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 FEED = "https://mromaniuk.substack.com/feed"
 SUBSTACK = "https://mromaniuk.substack.com"
 TAGLINE = ("I'm a software engineer with a multi-disciplinary background across "
-           "engineering, design, and&nbsp;product.")
+           "engineering, design, and&nbsp;product")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "Mozilla/5.0 (static-site importer)"}
 
@@ -191,17 +191,24 @@ HEAD = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Playfair+Display&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="{up}styles.css?v=5">
+  <link rel="stylesheet" href="{up}styles.css?v=17">
   <link rel="icon" type="image/png" href="{up}favicon.ico">
+  <script src="{up}theme.js?v=1"></script>
   <title>{title}</title>
   <meta name="description" content="{description}">
 </head>
 """
 
-TABS = """<nav class="tabs">
-        <a href="{up}">Selected projects</a>
-        <a href="{up}blog/" aria-current="page">Blog</a>
-      </nav>"""
+TABS = """<div class="top-bar">
+        <nav class="tabs">
+          <a href="{up}">Selected projects</a>
+          <a href="{up}blog/" aria-current="page">Blog</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>"""
 
 LINKS = """<a href="https://docs.google.com/document/d/1_zx3QnOZl-Baf8ifWZXUXG7UWi8GhTb5MruibHAeIJA/edit?usp=sharing"
           target="_blank">Resume</a>
@@ -211,7 +218,6 @@ LINKS = """<a href="https://docs.google.com/document/d/1_zx3QnOZl-Baf8ifWZXUXG7U
 
 PAGE = HEAD + """
 <body class="blog-page">
-  <canvas class="orb-canvas"></canvas>
   <div class="container">
     <div class="left-column">
       <h1><a class="home-link" href="{up}">Maria Romaniuk</a></h1>
@@ -228,9 +234,7 @@ PAGE = HEAD + """
       {links}
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/pixi.js@5.3.12/dist/pixi.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@pixi/filter-kawase-blur@3.2.0/dist/filter-kawase-blur.js"></script>
-  <script type="module" src="{up}script.js?v=3"></script>
+  <script src="{up}background.js?v=16" defer></script>
 </body>
 
 </html>
