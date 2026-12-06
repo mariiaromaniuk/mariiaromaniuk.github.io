@@ -30,7 +30,13 @@ UA = {"User-Agent": "Mozilla/5.0 (static-site importer)"}
 # Substack slugs that don't match the post title get a nicer local URL
 SLUG_OVERRIDES = {"coming-soon": "attention-is-all-you-need"}
 # titles that differ on the website from the ones on Substack (keyed by local slug)
-TITLE_OVERRIDES = {"your-agent-read-tomorrows-news": "How To Make Your Agent Time Travel"}
+TITLE_OVERRIDES = {
+    "your-agent-read-tomorrows-news": "How to make your agent time travel",
+    "math-is-creative": "Math is creative",
+    "the-future-is-hybrid": "The future is hybrid",
+    "system-design-chat-application": "System design: chat application",
+    "attention-is-all-you-need": "Attention is all you need",
+}
 
 KEEP = {"p", "h2", "h3", "h4", "em", "strong", "a", "ul", "ol", "li",
         "blockquote", "pre", "code", "hr", "figure", "figcaption", "img",
