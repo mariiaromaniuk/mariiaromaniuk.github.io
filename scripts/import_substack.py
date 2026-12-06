@@ -191,7 +191,7 @@ HEAD = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="{up}styles.css?v=51">
+  <link rel="stylesheet" href="{up}styles.css?v=52">
   <link rel="icon" type="image/png" href="{up}favicon.ico">
   <script src="{up}theme.js?v=1"></script>
   <title>{title}</title>

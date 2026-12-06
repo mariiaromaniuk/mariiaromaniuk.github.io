@@ -103,9 +103,10 @@
     height: 100vh;
     overflow-y: auto;
     padding: 36px 40px;
-    /* on wide screens move the content a bit right, so the space is
-       shared between the middle and the right edge */
-    padding-left: max(40px, 10vw - 60px);
+    /* on wide screens move the 72ch text column right by part of the
+       leftover space, so the gap in the middle and the space on the right
+       look about equal; laptops keep the plain 40px */
+    padding-left: max(40px, (66.667vw - 72ch) * 0.4);
   }
 
   /* fill the 2/3 column, but stop growing on very large monitors
