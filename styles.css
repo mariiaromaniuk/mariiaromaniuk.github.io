@@ -26,7 +26,7 @@
   }
 
   a[target=_blank]:hover {
-    color: #c30085;
+    color: #ff0054;
   }
   
   html, body {
@@ -248,3 +248,282 @@
   }
 
   END PROJECT HOVER POPUP */
+
+  /* ---------- Tabs (Selected projects / Blog), in place of the column heading ---------- */
+
+  .tabs {
+    display: flex;
+    gap: 32px;
+  }
+
+  .tabs a {
+    font-family: 'Inter', sans-serif;
+    line-height: 125%;
+    color: #6b6b6b;
+    text-decoration: none;
+  }
+
+  .tabs a:hover {
+    color: #ff0054;
+  }
+
+  .tabs a[aria-current="page"] {
+    color: #222;
+  }
+
+  .home-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ---------- Blog list ---------- */
+
+  .posts {
+    margin-top: 192px;
+    max-width: 1200px;
+  }
+
+  .post-row {
+    display: flex;
+    column-gap: 40px;
+    margin-bottom: 56px;
+    text-decoration: none;
+  }
+
+  .post-row-left {
+    flex: 0 0 26%;
+  }
+
+  .post-row-right {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .post-thumb {
+    flex: 0 0 160px;
+    width: 160px;
+    aspect-ratio: 16 / 9.4;
+    object-fit: cover;
+  }
+
+  .post-row-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .post-row-right h3 {
+    margin-bottom: 4px;
+  }
+
+  .post-row-right p {
+    font-weight: 325;
+  }
+
+  .post-row:hover h3 {
+    color: #ff0054;
+  }
+
+  /* ---------- Single post ---------- */
+
+  .post {
+    max-width: 720px;
+    margin-top: 0;
+  }
+
+  .back-link {
+    color: #6b6b6b;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: #ff0054;
+  }
+
+  .post-header {
+    margin-top: 156px;
+    margin-bottom: 40px;
+  }
+
+  .post .post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5em;
+    line-height: 120%;
+    font-weight: 400;
+    color: #222;
+  }
+
+  .post-subtitle {
+    font-size: 1.25em;
+    line-height: 140%;
+    margin-top: 12px;
+  }
+
+  .post-meta {
+    margin-top: 16px;
+    font-size: 0.875em;
+  }
+
+  .post-meta a[target=_blank] {
+    color: #6b6b6b;
+  }
+
+  .post-body {
+    color: #222;
+    font-size: 1.0625em;
+    line-height: 160%;
+  }
+
+  .post-body p,
+  .post-body li {
+    color: #222;
+    font-weight: 325;
+    line-height: 160%;
+  }
+
+  .post-body strong {
+    font-weight: 500;
+  }
+
+  .post-body > * + * {
+    margin-top: 1.1em;
+  }
+
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 {
+    font-family: 'Inter', sans-serif;
+    color: #222;
+    line-height: 130%;
+    margin-top: 2em;
+  }
+
+  .post-body h2 { font-size: 1.5em; font-weight: 500; }
+  .post-body h3 { font-size: 1.25em; font-weight: 500; }
+  .post-body h4 { font-size: 1.1em; font-weight: 500; }
+  .post-body h2 strong, .post-body h3 strong, .post-body h4 strong { font-weight: inherit; }
+
+  .post-body a {
+    color: #222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    white-space: normal;
+  }
+
+  .post-body a:hover {
+    color: #ff0054;
+  }
+
+  /* no arrow icon on links inside articles */
+  .post-body a[target=_blank]:after {
+    content: none;
+  }
+
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.4em;
+  }
+
+  .post-body li + li {
+    margin-top: 0.4em;
+  }
+
+  .post-body li p {
+    margin: 0;
+  }
+
+  .post-body blockquote {
+    border-left: 2px solid #222;
+    padding-left: 1em;
+  }
+
+  .post-body figure {
+    margin: 2em 0;
+  }
+
+  .post-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .post-body figcaption {
+    margin-top: 8px;
+    font-size: 0.875em;
+    color: #6b6b6b;
+    text-align: center;
+  }
+
+  .post-body hr {
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    margin: 2em 0;
+  }
+
+  .post-body pre {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 0.875em;
+    line-height: 150%;
+  }
+
+  .post-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  .post-body pre code {
+    font-size: inherit;
+  }
+
+  @media (max-width: 1200px) {
+    .post-row {
+      flex-direction: column;
+    }
+
+    .post-row-left {
+      margin-bottom: 8px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .post-thumb {
+      flex-basis: 104px;
+      width: 104px;
+    }
+
+    .post-row-right {
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    /* on a blog page the intro doesn't need a full screen on phones */
+    .blog-page .left-column {
+      min-height: auto;
+    }
+
+    .blog-page .text-display {
+      display: none;
+    }
+
+    .blog-page .right-column {
+      height: auto;
+      padding-top: 32px;
+    }
+
+    .posts {
+      margin-top: 32px;
+    }
+
+    .post-header {
+      margin-top: 32px;
+    }
+
+    .post .post-title {
+      font-size: 2em;
+    }
+  }
