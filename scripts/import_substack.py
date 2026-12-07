@@ -34,10 +34,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "Mozilla/5.0 (static-site importer)"}
 
 # Substack slugs that don't match the post title get a nicer local URL
-SLUG_OVERRIDES = {"coming-soon": "attention-is-all-you-need"}
+SLUG_OVERRIDES = {"coming-soon": "attention-is-all-you-need", "your-agent-read-tomorrows-news": "how-to-make-your-agent-time-travel"}
 # titles that differ on the website from the ones on Substack (keyed by local slug)
 TITLE_OVERRIDES = {
-    "your-agent-read-tomorrows-news": "How to make your agent time travel",
+    "how-to-make-your-agent-time-travel": "How to make your agent time travel",
     "math-is-creative": "Math is creative",
     "the-future-is-hybrid": "The future is hybrid",
     "system-design-chat-application": "System design: chat application",

@@ -497,12 +497,12 @@ DIAGRAMS = {
     "system-design-chat-application/7f5d7237-e705-41f9-971b-e41f8b5cec52_1600x797": lambda: chat_stage(5, CHAT_LABELS[4]),
     "the-future-is-hybrid/49f5f272-7672-4b98-86d0-b9484f134c74_2178x890": design_engineering,
     "the-future-is-hybrid/07763c2b-1457-4e3c-ac64-a5aa35917fe7_1456x791": tools_timeline,
-    "your-agent-read-tomorrows-news/ac59ced4-a54e-4541-aee3-b0ab3067fcb6_1344x508": payroll_timeline,
-    "your-agent-read-tomorrows-news/18d2fd62-3b6b-427d-8343-98ee104768a5_1344x472": leak_bars,
-    "your-agent-read-tomorrows-news/f313b35e-b534-4dce-a457-ddd1b7a23c20_1344x748": sealed_harness,
-    "your-agent-read-tomorrows-news/6ce80dd5-c220-466d-826b-319b74a32334_1728x960": options_quadrant,
-    "your-agent-read-tomorrows-news/cc3e0548-0459-4540-b9de-28f090e15c7c_1344x430": gap_to_live,
-    "your-agent-read-tomorrows-news/41a71070-1c73-412f-b873-ff44607440b9_1344x438": three_modes,
+    "how-to-make-your-agent-time-travel/ac59ced4-a54e-4541-aee3-b0ab3067fcb6_1344x508": payroll_timeline,
+    "how-to-make-your-agent-time-travel/18d2fd62-3b6b-427d-8343-98ee104768a5_1344x472": leak_bars,
+    "how-to-make-your-agent-time-travel/f313b35e-b534-4dce-a457-ddd1b7a23c20_1344x748": sealed_harness,
+    "how-to-make-your-agent-time-travel/6ce80dd5-c220-466d-826b-319b74a32334_1728x960": options_quadrant,
+    "how-to-make-your-agent-time-travel/cc3e0548-0459-4540-b9de-28f090e15c7c_1344x430": gap_to_live,
+    "how-to-make-your-agent-time-travel/41a71070-1c73-412f-b873-ff44607440b9_1344x438": three_modes,
 }
 
 
