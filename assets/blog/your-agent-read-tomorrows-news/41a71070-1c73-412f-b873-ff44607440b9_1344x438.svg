@@ -1,0 +1,18 @@
+<svg class="dg" data-name="41a71070-1c73-412f-b873-ff44607440b9_1344x438" viewBox="0 0 720 226" role="img" aria-label="Three ways to run each task: no search shows what the model already knows; time-gated search is the real eval; unrestricted live search proves the task would leak. A sound eval shows a clear gap between the last two." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">A sound eval shows a clear gap between time-gated and live search</text>
+<rect class="box " x="0" y="40" width="228" height="180" rx="8"/>
+<text x="16" y="66" class="t-strong" font-size="13">1. No search</text>
+<text x="16" y="86" class="t-muted"><tspan x="16" dy="0">Shows what the model</tspan><tspan x="16" dy="15.6">already knows from training</tspan></text>
+<path class="ln faint" d="M16,138 L212,138"/>
+<text x="16" y="166" class="t-muted"><tspan x="16" dy="0">Healthy: low score. High means</tspan><tspan x="16" dy="15.6">the questions are contaminated</tspan></text>
+<rect class="box accent" x="246" y="40" width="228" height="180" rx="8"/>
+<text x="262" y="66" class="t-strong t-accent" font-size="13">2. Time-gated search</text>
+<text x="262" y="86" class="t-muted"><tspan x="262" dy="0">Your real eval: search and</tspan><tspan x="262" dy="15.6">fetch sealed at the cutoff</tspan></text>
+<path class="ln faint" d="M262,138 L458,138"/>
+<text x="262" y="166" class="t-muted"><tspan x="262" dy="0">Healthy: close to the score</tspan><tspan x="262" dy="15.6">of the original live run</tspan></text>
+<rect class="box " x="492" y="40" width="228" height="180" rx="8"/>
+<text x="508" y="66" class="t-strong" font-size="13">3. Unrestricted live search</text>
+<text x="508" y="86" class="t-muted"><tspan x="508" dy="0">Proves the task would leak</tspan><tspan x="508" dy="15.6">if left unguarded</tspan></text>
+<path class="ln faint" d="M508,138 L704,138"/>
+<text x="508" y="166" class="t-muted"><tspan x="508" dy="0">Healthy: clearly higher than</tspan><tspan x="508" dy="15.6">mode 2. Equal means a leaky gate</tspan></text>
+</svg>

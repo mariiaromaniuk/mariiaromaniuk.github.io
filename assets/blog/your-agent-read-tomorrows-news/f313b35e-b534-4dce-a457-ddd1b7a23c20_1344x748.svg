@@ -1,0 +1,32 @@
+<svg class="dg" data-name="f313b35e-b534-4dce-a457-ddd1b7a23c20_1344x748" viewBox="0 0 720 400" role="img" aria-label="A sealed sandbox pinned to the cutoff 2026-10-31T11:13Z holds the agent and its tools, a pinned clock and a sealed network. The agent sends queries to time-gated search and URLs to point-in-time fetch; the live web is blocked." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">The agent sees only what existed at the cutoff instant</text>
+<path class="area " d="M12,52 h380 a12,12 0 0 1 12,12 v316 a12,12 0 0 1 -12,12 h-380 a12,12 0 0 1 -12,-12 v-316 a12,12 0 0 1 12,-12 z"/>
+<text x="20" y="80" class="t-strong" font-size="13">Sealed sandbox · cutoff 2026-10-31T11:13Z</text>
+<rect class="box " x="20" y="96" width="364" height="76" rx="8"/>
+<text x="36" y="122" class="t-strong" font-size="13">Agent and its tools</text>
+<text x="36" y="142" class="t-muted">Search, fetch, shell, code execution</text>
+<rect class="box " x="20" y="188" width="364" height="76" rx="8"/>
+<text x="36" y="214" class="t-strong" font-size="13">1. Pinned clock</text>
+<text x="36" y="234" class="t-muted">Every process reads the cutoff as “now”</text>
+<rect class="box " x="20" y="280" width="364" height="76" rx="8"/>
+<text x="36" y="306" class="t-strong" font-size="13">2. Network sealed</text>
+<text x="36" y="326" class="t-muted">Only the two time-gated services are reachable</text>
+<rect class="box " x="476" y="96" width="244" height="76" rx="8"/>
+<text x="492" y="122" class="t-strong" font-size="13">3a. Time-gated search</text>
+<text x="492" y="142" class="t-muted"><tspan x="492" dy="0">Index, titles and snippets</tspan><tspan x="492" dy="15.6">as they stood at the cutoff</tspan></text>
+<rect class="box " x="476" y="188" width="244" height="76" rx="8"/>
+<text x="492" y="214" class="t-strong" font-size="13">3b. Point-in-time fetch</text>
+<text x="492" y="234" class="t-muted"><tspan x="492" dy="0">Page captures from the cutoff</tspan><tspan x="492" dy="15.6">or earlier, else a clean miss</tspan></text>
+<rect class="box accent dash" x="476" y="280" width="244" height="76" rx="8"/>
+<text x="492" y="306" class="t-strong t-accent" font-size="13">Live web</text>
+<text x="492" y="326" class="t-muted">Never reached during the eval</text>
+<path class="ln " d="M384,122 L470,122"/>
+<path class="head " d="M476.0,122.0 L469.0,118.8 L469.0,125.2 z"/>
+<text x="430" y="114" class="t-muted" text-anchor="middle">queries</text>
+<path class="ln " d="M384,148 L418,148 Q424,148 424,154 L424,216 Q424,222 430,222 L470,222"/>
+<path class="head " d="M476.0,222.0 L469.0,218.8 L469.0,225.2 z"/>
+<text x="450" y="214" class="t-muted" text-anchor="middle">URLs</text>
+<path class="ln accent dash" d="M384,318 L476,318"/>
+<text x="430" y="306" class="t-accent" text-anchor="middle">blocked</text>
+<path class="ln accent thick" d="M422,310 l16,16 M438,310 l-16,16"/>
+</svg>

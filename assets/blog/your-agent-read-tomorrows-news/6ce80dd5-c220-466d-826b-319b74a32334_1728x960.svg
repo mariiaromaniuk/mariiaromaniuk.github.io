@@ -1,0 +1,31 @@
+<svg class="dg" data-name="6ce80dd5-c220-466d-826b-319b74a32334_1728x960" viewBox="0 0 720 450" role="img" aria-label="Search setups placed by coverage and how leak-free they are. A fixed document collection is clean but thin. A purpose-built point-in-time engine is clean with full coverage, the goal. Archive-backed search is in between. Date-filtered live search has coverage but leaks." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">Your options for time-gated search</text>
+<text x="0" y="40" class="t-muted">Every setup trades leak-free results against coverage of the web as it stood at the cutoff</text>
+<path class="area accent" d="M370,70 H716 V225 H370 z"/>
+<text x="704" y="92" class="t-accent" text-anchor="end">Goal: block the future, keep the past</text>
+<path class="ln dash faint" d="M370,70 L370,380"/>
+<path class="ln dash faint" d="M24,225 L716,225"/>
+<path class="ln " d="M24,380 L24,70"/>
+<path class="head " d="M24.0,64.0 L20.9,71.0 L27.1,71.0 z"/>
+<path class="ln " d="M24,380 L712,380"/>
+<path class="head " d="M718.0,380.0 L711.0,376.9 L711.0,383.1 z"/>
+<circle class="dot strong" cx="100" cy="116" r="7"/>
+<text x="116" y="114" class="t-strong" font-size="13">Fixed document collection</text>
+<text x="116" y="132" class="t-muted">Reproducible and cheap, but not the open web</text>
+<circle class="dot accent" cx="680" cy="132" r="7"/>
+<text x="664" y="130" class="t-strong t-accent" text-anchor="end" font-size="13">Purpose-built point-in-time engine</text>
+<text x="664" y="148" class="t-muted" text-anchor="end">Best fidelity; costly to build or buy</text>
+<circle class="dot strong" cx="408" cy="268" r="7"/>
+<text x="424" y="266" class="t-strong" font-size="13">Archive-backed search</text>
+<text x="424" y="284" class="t-muted">Better, but archive gaps and live snippets</text>
+<circle class="dot strong" cx="680" cy="344" r="7"/>
+<text x="664" y="342" class="t-strong" text-anchor="end" font-size="13">Date-filtered live search</text>
+<text x="664" y="360" class="t-muted" text-anchor="end">Easy, but leaked in 66% of reruns in one test</text>
+<text x="24" y="400" class="t-muted">Thin</text>
+<text x="716" y="400" class="t-muted" text-anchor="end">Full</text>
+<text x="370" y="400" class="t-strong" text-anchor="middle" font-size="13">Coverage →</text>
+<text x="12" y="76" class="t-muted" text-anchor="end" transform="rotate(-90 12 76)">Clean</text>
+<text x="12" y="380" class="t-muted" transform="rotate(-90 12 380)">Leaky</text>
+<text x="12" y="225" class="t-strong" text-anchor="middle" font-size="13" transform="rotate(-90 12 225)">Leak-free →</text>
+<text x="0" y="440" class="t-muted" font-size="11">Positions are qualitative, based on the trade-offs described in this article</text>
+</svg>

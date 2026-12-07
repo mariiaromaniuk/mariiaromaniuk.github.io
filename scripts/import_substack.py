@@ -20,6 +20,12 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+try:  # needs Pillow + numpy; without them diagrams keep their white background
+    from diagrams import make_transparent
+except ImportError:
+    make_transparent = None
+    print("note: pip install pillow numpy to give diagrams a transparent background")
+
 FEED = "https://mromaniuk.substack.com/feed"
 SUBSTACK = "https://mromaniuk.substack.com"
 TAGLINE = ("I'm a software engineer with a <span class='nowrap'>multi-disciplinary</span> background across "
@@ -86,11 +92,15 @@ class Cleaner(HTMLParser):
                 self.stack.append((tag, False))
             return
         if tag == "img":
-            src = self.image_cb(a.get("src", ""))
+            src, diagram, svg = self.image_cb(a.get("src", ""))
+            if svg:   # redrawn by draw_diagrams.py: put the SVG in the page
+                self.out.append(svg)
+                return
             w, h = a.get("width"), a.get("height")
             alt = html.escape(a.get("alt") or "", quote=True)
             dims = ' width="%s" height="%s"' % (w, h) if w and h else ""
-            self.out.append('<img src="%s" alt="%s"%s loading="lazy">' % (src, alt, dims))
+            cls = ' class="diagram"' if diagram else ""
+            self.out.append('<img%s src="%s" alt="%s"%s loading="lazy">' % (cls, src, alt, dims))
             return
         if void:
             self.out.append("<%s>" % tag)
@@ -165,12 +175,18 @@ def download_image(src, slug, depth):
     folder = os.path.join(ROOT, "assets", "blog", slug)
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, name)
+    svg = os.path.splitext(path)[0] + ".svg"
+    if os.path.exists(svg):   # redrawn by draw_diagrams.py, no need for the picture
+        with open(svg, encoding="utf-8") as f:
+            return None, True, f.read().strip()
     if not os.path.exists(path):
         print("  image", name)
         data = fetch(url)
         with open(path, "wb") as f:
             f.write(data)
-    return "../" * depth + "assets/blog/%s/%s" % (slug, name)
+    # diagrams get a transparent background (dark mode inverts their colors)
+    diagram = bool(make_transparent and make_transparent(path))
+    return "../" * depth + "assets/blog/%s/%s" % (slug, name), diagram, None
 
 
 def rewrite_link(href, known_slugs):
@@ -270,7 +286,7 @@ def main():
         cleaner.feed(it.find("content:encoded", ns).text or "")
         body = cleaner.result()
         # the post's first image doubles as its cover on the blog list
-        first = re.search(r'<img src="\.\./\.\./([^"]+)"', body)
+        first = re.search(r'<img (?:class="[^"]*" )?src="\.\./\.\./([^"]+)"', body)
         cover = "../" + first.group(1) if first else None
         posts.append(dict(cover=cover, slug=slug, title=TITLE_OVERRIDES.get(slug, it.findtext("title")), subtitle=it.findtext("description") or "",
                           date=date, link=link, body=body))

@@ -1,0 +1,25 @@
+<svg class="dg" data-name="ac59ced4-a54e-4541-aee3-b0ab3067fcb6_1344x508" viewBox="0 0 720 300" role="img" aria-label="Timeline: the live run on October 31 gave no an 8% chance. The November 6 data release reported October payrolls up 165,000. A replay with the same cutoff saw that report through search results and gave no a 94% chance." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">The replay saw a report published six days after its cutoff</text>
+<path class="ln " d="M0,176 L706,176"/>
+<path class="head " d="M712.0,176.0 L705.0,172.8 L705.0,179.2 z"/>
+<text x="712" y="198" class="t-muted" text-anchor="end">time</text>
+<rect class="box " x="20" y="64" width="210" height="60" rx="8"/>
+<text x="36" y="90" class="t-strong" font-size="13">Live run, Oct 31</text>
+<text x="36" y="110" class="t-muted">Gives “no” an 8% chance</text>
+<path class="ln " d="M125,124 L125,176"/>
+<circle class="dot strong" cx="125" cy="176" r="5"/>
+<text x="125" y="200" class="t-strong" text-anchor="middle" font-size="13">Cutoff</text>
+<rect class="box " x="270" y="220" width="220" height="60" rx="8"/>
+<text x="286" y="246" class="t-strong" font-size="13">Nov 6 data release</text>
+<text x="286" y="266" class="t-muted">October payrolls +165,000</text>
+<path class="ln " d="M380,176 L380,220"/>
+<circle class="dot " cx="380" cy="176" r="4.5"/>
+<rect class="box " x="490" y="64" width="210" height="60" rx="8"/>
+<text x="506" y="90" class="t-strong" font-size="13">Replay, same cutoff</text>
+<text x="506" y="110" class="t-muted">Gives “no” a 94% chance</text>
+<path class="ln " d="M560,124 L560,176"/>
+<circle class="dot " cx="560" cy="176" r="4.5"/>
+<path class="ln accent dash" d="M490,250 L644,250 Q650,250 650,244 L650,130"/>
+<path class="head accent dash" d="M650.0,124.0 L646.9,131.0 L653.1,131.0 z"/>
+<text x="638" y="222" class="t-accent" text-anchor="end"><tspan x="638" dy="0">leaks in through</tspan><tspan x="638" dy="15.6">search results</tspan></text>
+</svg>

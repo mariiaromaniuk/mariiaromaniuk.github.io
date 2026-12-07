@@ -1,0 +1,22 @@
+<svg class="dg" data-name="cc3e0548-0459-4540-b9de-28f090e15c7c_1344x430" viewBox="0 0 720 244" role="img" aria-label="Gap to live, the replay&#x27;s Brier score minus the live run&#x27;s. Below 0 the replay beats live, almost always because future information leaks in. Above 0 it does worse because the archive is too thin. 0 matches what was knowable live." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">A replay should land on zero: below means leaks, above means thin coverage</text>
+<text x="0" y="40" class="t-muted">Gap to live = replay Brier score minus live Brier score (lower Brier is better)</text>
+<rect class="box accent" x="0" y="68" width="340" height="60" rx="8"/>
+<text x="16" y="94" class="t-strong t-accent" font-size="13">Below 0: replay beats live</text>
+<text x="16" y="114" class="t-muted">Almost always future information leaking in</text>
+<rect class="box " x="380" y="68" width="340" height="60" rx="8"/>
+<text x="396" y="94" class="t-strong" font-size="13">Above 0: replay does worse</text>
+<text x="396" y="114" class="t-muted">Archive too thin; the agent is starved</text>
+<path class="ln accent" d="M170,128 L170,146"/>
+<path class="head accent" d="M170.0,152.0 L173.2,145.0 L166.8,145.0 z"/>
+<path class="ln " d="M550,128 L550,146"/>
+<path class="head " d="M550.0,152.0 L553.1,145.0 L546.9,145.0 z"/>
+<path class="ln " d="M10,170 L710,170"/>
+<path class="head " d="M716.0,170.0 L709.0,166.8 L709.0,173.2 z"/>
+<path class="head " d="M4.0,170.0 L11.0,173.2 L11.0,166.8 z"/>
+<text x="4" y="160" class="t-muted" font-size="16">−</text>
+<text x="716" y="160" class="t-muted" text-anchor="end" font-size="16">+</text>
+<circle class="dot strong" cx="360" cy="170" r="7"/>
+<text x="360" y="200" class="t-strong" text-anchor="middle" font-size="13">0: matches what was knowable live</text>
+<text x="360" y="218" class="t-muted" text-anchor="middle">The goal for a leak-free, well-covered setup</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg class="dg" data-name="49f5f272-7672-4b98-86d0-b9484f134c74_2178x890" viewBox="0 0 720 270" role="img" aria-label="Before: a small design team next to a large engineering team. After: design and engineering overlap, and the overlap is design engineering." xmlns="http://www.w3.org/2000/svg">
+<rect class="box " x="10" y="111" width="72" height="48" rx="8"/>
+<text x="46" y="139.2" text-anchor="middle">Design</text>
+<path class="ln " d="M88,135 L120,135"/>
+<path class="head " d="M126.0,135.0 L119.0,131.8 L119.0,138.2 z"/>
+<path class="head " d="M82.0,135.0 L89.0,138.2 L89.0,131.8 z"/>
+<rect class="box " x="126" y="25" width="220" height="220" rx="28"/>
+<text x="236" y="139.2" text-anchor="middle">Engineering</text>
+<path class="ln strong" d="M372,135 L414,135"/>
+<path class="head strong" d="M420.0,135.0 L413.0,131.8 L413.0,138.2 z"/>
+<rect class="box " x="440" y="90" width="170" height="170" rx="24"/>
+<rect class="box " x="530" y="10" width="170" height="170" rx="24"/>
+<path class="area accent" d="M530,90 H586 Q610,90 610,114 V180 H554 Q530,180 530,156 z"/>
+<text x="650" y="50.2" text-anchor="middle">Engineering</text>
+<text x="484" y="236.2" text-anchor="middle">Design</text>
+<text x="570" y="131.4" class="t-accent t-strong" text-anchor="middle"><tspan x="570" dy="0">Design</tspan><tspan x="570" dy="15.6">engineering</tspan></text>
+</svg>

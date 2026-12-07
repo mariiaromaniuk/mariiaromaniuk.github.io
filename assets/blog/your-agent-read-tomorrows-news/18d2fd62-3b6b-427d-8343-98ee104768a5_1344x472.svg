@@ -1,0 +1,13 @@
+<svg class="dg" data-name="18d2fd62-3b6b-427d-8343-98ee104768a5_1344x472" viewBox="0 0 720 220" role="img" aria-label="Of 196 replays using Google search with the before: date filter, 129 (66%) saw post-cutoff information and 47 (24%) got a better forecast from the leak." xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" class="t-title">Two in three replays saw the future, and one in four got a boost from it</text>
+<text x="0" y="40" class="t-muted">Google search with the before: date filter, 196 historical reruns</text>
+<text x="214" y="98" text-anchor="end" font-size="13">Replays run</text>
+<rect class="bar " x="228" y="80" width="400" height="28" rx="4"/>
+<text x="638" y="98" class="t-muted" font-size="13">196</text>
+<text x="214" y="142" text-anchor="end" font-size="13">Saw post-cutoff information</text>
+<rect class="bar " x="228" y="124" width="263.265" height="28" rx="4"/>
+<text x="501.265" y="142" class="t-muted" font-size="13">129 (66%)</text>
+<text x="214" y="186" class="t-strong t-accent" text-anchor="end" font-size="13">Leak improved the forecast</text>
+<rect class="bar accent" x="228" y="168" width="95.9184" height="28" rx="4"/>
+<text x="333.918" y="186" class="t-accent" font-size="13">47 (24%)</text>
+</svg>

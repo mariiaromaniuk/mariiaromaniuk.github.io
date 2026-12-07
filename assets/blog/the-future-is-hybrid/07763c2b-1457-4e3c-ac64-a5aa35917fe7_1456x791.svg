@@ -1,0 +1,42 @@
+<svg class="dg" data-name="07763c2b-1457-4e3c-ac64-a5aa35917fe7_1456x791" viewBox="0 0 720 430" role="img" aria-label="Engineering and design tools moving closer over time: HyperCard and PageMaker in 1980, NeXT IB and QuarkXPress in 1990, Flash and Photoshop in 2000, jQuery and Sketch in 2010, React and Figma in 2020, and by 2023 one set of tools: Next.js, Bubble, Retool, Figma Dev and others." xmlns="http://www.w3.org/2000/svg">
+<rect class="box accent" x="210" y="28" width="300" height="32" rx="16"/>
+<text x="360" y="48.2" class="t-accent" text-anchor="middle">Next.js, Bubble, Retool, Figma Dev, etc.</text>
+<text x="360" y="80" class="t-strong t-accent" text-anchor="middle" font-size="13">2023</text>
+<rect class="box " x="164" y="112" width="140" height="32" rx="16"/>
+<text x="234" y="132.2" text-anchor="middle">React</text>
+<rect class="box " x="416" y="112" width="140" height="32" rx="16"/>
+<text x="486" y="132.2" text-anchor="middle">Figma</text>
+<path class="ln dash faint" d="M304,128 L334,128"/>
+<path class="ln dash faint" d="M386,128 L416,128"/>
+<text x="360" y="132.5" class="t-strong" text-anchor="middle" font-size="13">2020</text>
+<rect class="box " x="126" y="170" width="140" height="32" rx="16"/>
+<text x="196" y="190.2" text-anchor="middle">jQuery</text>
+<rect class="box " x="454" y="170" width="140" height="32" rx="16"/>
+<text x="524" y="190.2" text-anchor="middle">Sketch</text>
+<path class="ln dash faint" d="M266,186 L334,186"/>
+<path class="ln dash faint" d="M386,186 L454,186"/>
+<text x="360" y="190.5" class="t-strong" text-anchor="middle" font-size="13">2010</text>
+<rect class="box " x="88" y="228" width="140" height="32" rx="16"/>
+<text x="158" y="248.2" text-anchor="middle">Flash</text>
+<rect class="box " x="492" y="228" width="140" height="32" rx="16"/>
+<text x="562" y="248.2" text-anchor="middle">Photoshop</text>
+<path class="ln dash faint" d="M228,244 L334,244"/>
+<path class="ln dash faint" d="M386,244 L492,244"/>
+<text x="360" y="248.5" class="t-strong" text-anchor="middle" font-size="13">2000</text>
+<rect class="box " x="50" y="286" width="140" height="32" rx="16"/>
+<text x="120" y="306.2" text-anchor="middle">NeXT IB</text>
+<rect class="box " x="530" y="286" width="140" height="32" rx="16"/>
+<text x="600" y="306.2" text-anchor="middle">QuarkXPress</text>
+<path class="ln dash faint" d="M190,302 L334,302"/>
+<path class="ln dash faint" d="M386,302 L530,302"/>
+<text x="360" y="306.5" class="t-strong" text-anchor="middle" font-size="13">1990</text>
+<rect class="box " x="12" y="344" width="140" height="32" rx="16"/>
+<text x="82" y="364.2" text-anchor="middle">HyperCard</text>
+<rect class="box " x="568" y="344" width="140" height="32" rx="16"/>
+<text x="638" y="364.2" text-anchor="middle">Adobe PageMaker</text>
+<path class="ln dash faint" d="M152,360 L334,360"/>
+<path class="ln dash faint" d="M386,360 L568,360"/>
+<text x="360" y="364.5" class="t-strong" text-anchor="middle" font-size="13">1980</text>
+<text x="82" y="420" class="t-muted" text-anchor="middle">Engineering tools</text>
+<text x="638" y="420" class="t-muted" text-anchor="middle">Design tools</text>
+</svg>
